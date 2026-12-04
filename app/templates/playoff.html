@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<style>
+table, th, td {
+  border:1px solid black;
+}
+</style>
+<body>
+
+<h1> 2025 MLB Playoff Outcomes </h1>
+
+{% block content %}
+    <table style="width:100%">
+        <tr>
+            <th>Winner</th>
+            <th>Series Outcome</th>
+            <th> Loser </th>
+        </tr>
+        {% for team in teams %}
+        <tr>
+            <th>{{ team[1] }}</th>
+            <th>{{ team[2] }} - {{ team[3] }}</th>
+            <th>{{ team[4] }}</th>
+        </tr>
+        {% endfor %}
+
+    </table>
+    <div>
+        <label for="cars">Choose a car:</label>
+
+        <select name="cars" id="cars">
+            <option value="volvo">Volvo</option>
+            <option value="saab">Saab</option>
+            <option value="mercedes">Mercedes</option>
+            <option value="audi">Audi</option>
+        </select>
+        <button type="button" onclick="myOtherFunction()">Submit</button>
+        <p id="demo2"></p>
+
+        <script>
+        function myOtherFunction() {
+            var x = document.getElementById("cars").value;
+            document.getElementById("demo2").innerHTML = "You selected: " + x;
+        }
+        </script>
+    </div>
+    <div>
+        <button type="button" onclick="cheat()">Cheat</button>
+        <p id="cheat"></p>
+
+        <script>
+            function cheat() {
+                document.getElementById("cheat").innerHTML = "You cheated!";
+            }
+        </script>
+    </div>
+    <div>
+        <button type="button" onclick="list()">List</button>
+        <p id="list"></p>
+
+        <script>
+            function list() {
+                document.getElementById("list").innerHTML = "You listed... something?";
+            }
+        </script>
+    </div>
+    <div>
+        <button type="button" onclick="managers()">managers</button>
+        <p id="managers"></p>
+
+        <script>
+            function managers() {
+                document.getElementById("managers").innerHTML = "You wanted to look at managers, but nothing was there";
+            }
+        </script>
+    </div>
+    <div>
+        <button type="button" onclick="history()">history</button>
+        <p id="history"></p>
+
+        <script>
+            function history() {
+                document.getElementById("history").innerHTML = "You are now history";
+            }
+        </script>
+    </div>
+
+    
+{% endblock %}
